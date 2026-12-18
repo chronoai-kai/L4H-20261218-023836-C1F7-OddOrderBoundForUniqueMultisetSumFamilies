@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-023836-C1F7-OddOrderBoundForUniqueMultisetSumFamilies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7df619ce0f803784be490f7a648972cd6abc29e8f37e794e413f4d647019e34b",
+      "source": {
+        "revision": "1a0da0237562016654ae8c2657e7e9eb55f677ea",
+        "path": "README.md",
+        "sha256": "eddf67f18bd24a38966a75f613d8f69652912c5ed366318dcde4599e3f140d29",
+        "authors": [
+          "Vadim Genkin"
+        ],
+        "locator": "arXiv:2612.19109v1, Section 9, Conjecture 22 (odd order), printed p. 10. Unique multiset sums are defined in Definition 1, printed p. 1.",
+        "prior_credit": "Vadim Genkin posed the odd-order conjecture. J. A. R. Fonollosa introduced the unique multiset sums condition used in Definition 1 and posed the cyclic minimum-modulus conjecture quoted in Section 1. M. Inal proved the general finite abelian group bound and its equality characterization. S. Levinstein and Genkin gave independent proofs. Genkin proves the attaining construction in Proposition 14 and reports the verification of the small cases."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive integer. If a finite abelian group $G$ of odd order carries a family of $n$ elements with unique multiset sums, then $|G| \\ge 2^n-1$.",
+          "title": "Odd-order bound for unique multiset sum families",
+          "value": "Formalizing the sharp lower-bound conjecture gives a precise statement for all finite abelian groups of odd order, with the family size and multiplicity condition fixed by the original definition."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正整数。若奇阶有限交换群 $G$ 中存在一个由 $n$ 个元素组成的唯一多重集和族，则 $|G| \\ge 2^n-1$。",
+          "title": "唯一多重集和族的奇阶群阶下界",
+          "value": "形式化固定了原定义中的族大小与重数条件，准确表述了适用于所有奇阶有限交换群的最优下界猜想。"
+        }
+      }
+    }
+  }
 }
