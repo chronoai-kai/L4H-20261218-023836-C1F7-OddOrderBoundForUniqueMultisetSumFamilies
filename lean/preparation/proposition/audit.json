@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size one remains in scope. Size zero is excluded by the displayed positivity hypothesis.",
+      "clause": "positive-size",
+      "conclusion": "For every allowed size the final expression uses the same n in the exponent of the order bound.",
+      "definitions": "The size parameter counts family positions. The type Fin n has exactly n positions for each natural n.",
+      "dependencies": "Conjecture 22 uses the family framework of Section 1, and Proposition 14 explicitly gives the equality construction for n at least one.",
+      "hypotheses": "The explicit hypothesis 0 < n comes before the group and family are introduced and agrees with the frozen statement’s opening sentence.",
+      "nonvacuity": "The size-one family in the trivial group satisfies the hypotheses and meets the bound with equality.",
+      "quantifiers": "The target quantifies over every natural n and applies its implication whenever n is positive, which describes the same sizes as positive integers.",
+      "scope_and_credit": "This is the size range of the frozen lower bound from Genkin’s Conjecture 22 on printed page 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every finite group can be copied to a finite type in the target universe by transporting its operations and the family along a bijection.",
+      "clause": "finite-abelian-group",
+      "conclusion": "Fintype.card G in the final inequality counts the elements of the whole group, which is the group order in the source.",
+      "definitions": "AddCommGroup encodes the additive abelian group operations and laws. Fintype supplies the finite enumeration and Fintype.card its cardinality.",
+      "dependencies": "Section 1 specifies the ambient additive group. Mathlib supplies the group and finiteness types used to express it.",
+      "hypotheses": "The group classes impose the finite and abelian conditions from Section 1. The next premise supplies the separate odd-order condition.",
+      "nonvacuity": "Cyclic groups of all positive orders have the stated structure, including the odd cyclic groups used by Proposition 14.",
+      "quantifiers": "The group carrier and its finite additive commutative group structure are universally quantified after the size parameter.",
+      "scope_and_credit": "Genkin’s bound ranges over finite abelian groups of odd order. The cyclic groups appear as examples attaining the bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one is odd. All even orders are excluded by this premise, including the even groups that appear in the small-order classifications.",
+      "clause": "odd-order",
+      "conclusion": "Under the odd-order premise the asserted lower bound is 2^n − 1, the bound stated in Genkin’s Conjecture 22.",
+      "definitions": "Odd applied to Fintype.card G is the predicate that the group cardinality is an odd natural number.",
+      "dependencies": "The target tests cardinality parity directly. It has no premise about the exceptional groups of Conjecture 23 or the Sylow 2-subgroup condition of Conjecture 24.",
+      "hypotheses": "The parity premise is about the group order. The family size has its own positivity premise and may be even or odd.",
+      "nonvacuity": "The cyclic group of order 2^n − 1 has odd order for every positive n and carries the family proved in Proposition 14.",
+      "quantifiers": "For each finite additive abelian group the target conditions the assertion about every family on the parity of that group’s order.",
+      "scope_and_credit": "The original-conjecture reference belongs to Genkin’s odd-order Conjecture 22, which has its own locator in both languages.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton family may consist of the zero element. At size two the UMS premise holds exactly when the two family values are distinct.",
+      "clause": "indexed-family",
+      "conclusion": "From any family satisfying UMS the target infers the stated bound on the order of the group that carries it.",
+      "definitions": "The type Fin n → G represents the tuple of group elements in Definition 1. The same index set is used for its multiplicities and sums.",
+      "dependencies": "Indexing comes from the additive tuple convention of Section 1. The single-family implication expresses the source claim about a group carrying such a family.",
+      "hypotheses": "The UMS premise supplies effective distinctness. If two positions have the same value, multiplicities two and zero at those positions and one elsewhere preserve both sums and violate UMS.",
+      "nonvacuity": "The powers-of-two tuple of Proposition 14 is an indexed family for each positive size and witnesses the hypotheses of the implication.",
+      "quantifiers": "Every function from the n positions in Fin n to G is quantified. Given a group carrying a qualifying family, the implication applies to any witness family.",
+      "scope_and_credit": "The tuple convention and uniqueness property are supplied by Definition 1, credited there to Fonollosa. Genkin proposes the bound for odd-order groups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the count forces the only coordinate to be one. At size two the count admits vectors with a zero coordinate, and UMS must exclude collisions from those vectors.",
+      "clause": "unique-multiset-sums",
+      "conclusion": "Equality with the constant-one function is equivalent by function extensionality to every coordinate being one. This is uniqueness for the sum of the original family.",
+      "definitions": "The first finite sum adds the multiplicities in the naturals. The second sums their natural scalar multiples in the additive group, and the sum of g is the all-ones group sum.",
+      "dependencies": "The UMS predicate is the content of Definition 1 on printed page 1. The target expresses it using finite sums, natural scalar multiplication and function equality.",
+      "hypotheses": "The two premises test total multiplicity n and equality of the resulting group sum with the sum of the original family. A multiplicity can be zero or exceed one.",
+      "nonvacuity": "The all-ones vector always satisfies both equalities since Fin n has n entries and one copy of every entry sums to the family sum.",
+      "quantifiers": "The inner universal quantifier runs over every vector of natural multiplicities on the n positions. The implication covers each such vector satisfying both equalities.",
+      "scope_and_credit": "Definition 1 credits J. A. R. Fonollosa and treats uniqueness only at the all-ones sum. The definition reference records that background in English and Chinese.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound is one at size one and three at size two. Positivity ensures natural subtraction in the formula agrees with ordinary subtraction.",
+      "clause": "lower-bound",
+      "conclusion": "The Lean inequality places 2^n − 1 on the smaller side, which reads as the source statement that the group order is at least 2^n − 1.",
+      "definitions": "The natural number expression raises two to n and then subtracts one. The right-hand side counts the group elements.",
+      "dependencies": "Theorem 15 gives weaker lower bounds of twenty-five and forty-two at sizes five and six, with odd parity raising the latter to forty-three. Section 7 Observation (c) and Section 8 Theorem 16 and Corollary 18 report exhaustive verification through seven. The size-seven classification through order 125 has no odd-order group with a qualifying family. Section 8 reports that two independent search implementations agreed.",
+      "hypotheses": "The bound follows as the conclusion of the single implication under positivity, the finite additive abelian group structure, odd order and the UMS premise.",
+      "nonvacuity": "Proposition 14 gives equality at every positive size. Theorem 15 establishes the sharp values seven and fifteen at sizes three and four.",
+      "quantifiers": "For every positive size, every finite abelian group of odd order and every qualifying indexed family, the conclusion is the same group cardinality inequality.",
+      "scope_and_credit": "Genkin is the original proposer of the universal bound. Proposition 14 supplies attainability, Theorem 15 gives partial lower-bound results, and Sections 7–8 settle bounded sizes. Those references support the scope of the question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ff639da8542acc1a2ce5a8a9c1edbdd292c4eff7799a7fe5d033d0ad7948f6bd",
+  "repository": "lean4human/L4H-20261218-023836-C1F7-OddOrderBoundForUniqueMultisetSumFamilies",
+  "reviewer_operation": "site-review-ObmwP9lsLNi4Vy9iPuZiHbwDJGEqDdt6i2KAI3H5WlE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Revision 1 is recorded in both the awaiting_review context and the administrative references. Both named GitHub files were read at commit 1a0da0237562016654ae8c2657e7e9eb55f677ea and their SHA-256 hashes agree with the local copies. The hash of Target.lean also agrees with the registered target digest. The six literal anchors account for the positive family size, the ambient finite abelian group, the odd-order premise, the indexed family, the exact unique multiset sum condition from Section 1, and the lower bound in Section 9. Proposition 14 already proves the equality example printed with Conjecture 22. Conjectures 23 and 24 supply adjacent questions and play no role in the implication. The administrative references give Genkin’s Section 9 entry the original-conjecture role and record 2026 as the proposal and source year. The three background entries support the Fonollosa definition, the cyclic construction and partial theorem, and the finite-range verification. Their Chinese citations and locators agree with the English entries. The paper credits Inal for the general bound of 2^(n−1) and Levinstein for an independent proof, and discusses partial lower bounds of Sun16z and Hsieh. Those results address different bounds or restricted ranges. The frozen README supplies the problem statement and assumptions in English. Its Chinese section is workspace guidance. The proposed bilingual reading was checked against the source, and separate Chinese manuscript wording was unavailable in the supplied files.",
+  "source_digest": "eddf67f18bd24a38966a75f613d8f69652912c5ed366318dcde4599e3f140d29",
+  "target_id": "proposition"
+}
