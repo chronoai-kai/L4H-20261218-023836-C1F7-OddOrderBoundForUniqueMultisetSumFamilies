@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7df619ce0f803784be490f7a648972cd6abc29e8f37e794e413f4d647019e34b",
-      "source": {
-        "revision": "1a0da0237562016654ae8c2657e7e9eb55f677ea",
-        "path": "README.md",
-        "sha256": "eddf67f18bd24a38966a75f613d8f69652912c5ed366318dcde4599e3f140d29",
-        "authors": [
-          "Vadim Genkin"
-        ],
-        "locator": "arXiv:2612.19109v1, Section 9, Conjecture 22 (odd order), printed p. 10. Unique multiset sums are defined in Definition 1, printed p. 1.",
-        "prior_credit": "Vadim Genkin posed the odd-order conjecture. J. A. R. Fonollosa introduced the unique multiset sums condition used in Definition 1 and posed the cyclic minimum-modulus conjecture quoted in Section 1. M. Inal proved the general finite abelian group bound and its equality characterization. S. Levinstein and Genkin gave independent proofs. Genkin proves the attaining construction in Proposition 14 and reports the verification of the small cases."
-      },
       "reading": {
         "en": {
           "statement": "Let $n$ be a positive integer. If a finite abelian group $G$ of odd order carries a family of $n$ elements with unique multiset sums, then $|G| \\ge 2^n-1$.",
@@ -35,7 +23,43 @@
           "title": "唯一多重集和族的奇阶群阶下界",
           "value": "形式化固定了原定义中的族大小与重数条件，准确表述了适用于所有奇阶有限交换群的最优下界猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The domain starts at n = 1 and includes the trivial group. For n = 1 the sole multiplicity must be one and the lower bound is one. For n = 2 the two family values must be distinct and the first odd order that can contain them is three. Positive n makes natural subtraction of one in the bound exact.",
+        "correspondence": {
+          "conclusion": "The cardinality is at least 2^n − 1. Proposition 14 proves that the powers of two in the cyclic group of that order attain the bound for each positive size.",
+          "correspondence": "The quantifiers over n, G, and g encode the source domain. The inner quantifier tests all natural multiplicity vectors on the same index set. The two finite sums test size and the specified group sum, function equality encodes the all-ones conclusion, and the final inequality gives the group order bound.",
+          "definitions": "Section 1, printed page 1, defines a multiset by its vector of nonnegative integer multiplicities. At total size n, equality with the sum of the given family forces the all-ones vector. The group is written additively.",
+          "hypotheses": "The size n is positive. The carrier has a finite additive abelian group structure and odd cardinality. The indexed family has the unique multiset sum property of Definition 1.",
+          "reviewer": "site-review-ObmwP9lsLNi4Vy9iPuZiHbwDJGEqDdt6i2KAI3H5WlE",
+          "scope": "The frozen proposition is the lower-bound implication in Conjecture 22. Its equality example is a separate existence result from Proposition 14. The English problem statement and the Chinese translations of the four reference records were available. The Chinese README section describes the workspace, so the exact wording of a separate frozen Chinese problem statement could not be checked from the supplied files. The proposed English and Simplified Chinese reading text conveys the same scope and attribution.",
+          "source_statement": "Vadim Genkin, arXiv:2612.19109v1, Section 9, Conjecture 22, printed page 10. The reviewed statement is its universal lower bound for a unique multiset sum family in a finite abelian group of odd order."
+        },
+        "dependencies": "The target uses the definition in Section 1 and standard finite group and natural number operations from Mathlib. Conjecture 23 excludes the elementary abelian 2-group of order 2^(n−1), starts at size three, and gives the gap bound 3 · 2^(n−2). Conjecture 24 assumes a cyclic Sylow 2-subgroup and uses 2^n − 2^⌊log₂ n⌋. Odd groups meet that subgroup condition because their Sylow 2-subgroup is trivial. At n = 4 the numerical inequalities in both adjacent conjectures allow order 13, while Conjecture 22 requires at least 15. The target treats Conjecture 22 as a standalone implication. Fonollosa’s Conjecture 2 concerns cyclic groups and supplies historical context.",
+        "domains": "The size and the multiplicities are natural numbers. Fin n represents the n positions. AddCommGroup and Fintype express finite additive abelian groups. A finite group on any carrier can be transported to Fin of its cardinality, which fits Type with the group operation, cardinality and family property preserved.",
+        "evidence": {
+          "audit_sha256": "939f60cccd3055aad34e2ca2865182e121e02a0f6600a54bdb6af5414c246018",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff639da8542acc1a2ce5a8a9c1edbdd292c4eff7799a7fe5d033d0ad7948f6bd"
+        },
+        "nonvacuity": "For each positive n, Proposition 14 supplies the powers-of-two family in the cyclic group of odd order 2^n − 1. At n = 1 even the trivial group supplies a witness. At n = 2 the family 1, 2 in the group of residues modulo three gives a concrete witness.",
+        "preparer": "site-publication-1a0da0237562016654ae8c2657e7e9eb55f677ea",
+        "reviewer": "site-review-ObmwP9lsLNi4Vy9iPuZiHbwDJGEqDdt6i2KAI3H5WlE",
+        "source_sha256": "eddf67f18bd24a38966a75f613d8f69652912c5ed366318dcde4599e3f140d29",
+        "target_digest": "7df619ce0f803784be490f7a648972cd6abc29e8f37e794e413f4d647019e34b"
+      },
+      "source": {
+        "authors": [
+          "Vadim Genkin"
+        ],
+        "locator": "arXiv:2612.19109v1, Section 9, Conjecture 22 (odd order), printed p. 10. Unique multiset sums are defined in Definition 1, printed p. 1.",
+        "path": "README.md",
+        "prior_credit": "Vadim Genkin posed the odd-order conjecture. J. A. R. Fonollosa introduced the unique multiset sums condition used in Definition 1 and posed the cyclic minimum-modulus conjecture quoted in Section 1. M. Inal proved the general finite abelian group bound and its equality characterization. S. Levinstein and Genkin gave independent proofs. Genkin proves the attaining construction in Proposition 14 and reports the verification of the small cases.",
+        "revision": "1a0da0237562016654ae8c2657e7e9eb55f677ea",
+        "sha256": "eddf67f18bd24a38966a75f613d8f69652912c5ed366318dcde4599e3f140d29"
+      },
+      "state": "ready",
+      "target_digest": "7df619ce0f803784be490f7a648972cd6abc29e8f37e794e413f4d647019e34b"
     }
   }
 }
